@@ -47,10 +47,19 @@ Current seed data is intentionally local for fast iteration.
 This project has been deployed on Vercel.
 
 - Production URL: `https://irl-run-club-rgm8qyfke-anchit-jain-s-projects.vercel.app`
+- Stable public URL: `https://irl-run-club.vercel.app`
 - Preferred alias: `https://irl-run-club.vercel.app`
+
+If a random `*.anchit-jain-s-projects.vercel.app` URL prompts Vercel login, use the stable public URL above.
+
+```bash
+git clone https://github.com/anchitjaincfa/irl-run-club-competitions
+cd irl-run-club-competitions
+npm install
+npm run dev
+```
 
 ## Repo
 
 Private GitHub repo:
 - `https://github.com/anchitjaincfa/irl-run-club-competitions`
-
