@@ -162,6 +162,10 @@ function hydrateFromStorage(): AppData {
   }
 }
 
+function countActiveRegistrations(registrations: AppState["data"]["registrations"], eventId: string) {
+  return registrations.filter((registration) => registration.eventId === eventId && registration.state !== "withdrawn").length;
+}
+
 function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
     case "boot": {
@@ -268,7 +272,7 @@ function reducer(state: AppState, action: Action): AppState {
       if (!event) return state;
       const existing = state.data.registrations.find((r) => r.eventId === eventId && r.runnerId === runnerId);
       if (existing) return state;
-      const count = state.data.registrations.filter((x) => x.eventId === eventId).length;
+      const count = countActiveRegistrations(state.data.registrations, eventId);
       if (count >= event.maxParticipants) return state;
       const registration: RaceRegistration = {
         id: nextId("x"),

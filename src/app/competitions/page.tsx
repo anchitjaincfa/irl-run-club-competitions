@@ -107,7 +107,9 @@ export default function CompetitionsPage() {
         {events.map((event) => {
           const ranking = computeCompetitionRank(data.results, event.id);
           const topThree = ranking.slice(0, 3);
-          const count = data.registrations.filter((registration) => registration.eventId === event.id).length;
+          const count = data.registrations.filter(
+            (registration) => registration.eventId === event.id && registration.state !== "withdrawn",
+          ).length;
           const club = data.clubs.find((club) => club.id === event.clubId);
           const registrationId = registrationMap.get(event.id);
           const isRegistered = !!registrationId;
