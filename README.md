@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IRL Run Club Competitions
 
-## Getting Started
+A Next.js MVP for the Ideabrowser brief: **"IRL Run club competitions"** (2026-08-03).
 
-First, run the development server:
+## What this builds
+
+- Club discovery and membership
+- Event competition pages with registrations and result submission
+- Social matching and friend request flow
+- Organizer controls for creating clubs/events
+- Local feed for club posts and moderation queue
+- Dashboard for participants (upcoming events, ranking, buddy suggestions)
+- City-level admin view + trust/report handling
+
+## Tech
+
+- Next.js 16 App Router
+- React 19
+- Tailwind CSS (via utility classes in components)
+- TypeScript
+
+## Local run (in repo)
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Data model
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app includes in-memory/stateful store with localStorage persistence + a clean adapter seam for future backend migration:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `RunProfile`
+- `Club`
+- `EventRace`
+- `RaceRegistration`
+- `RaceResult`
+- `FriendRequest`
+- `SocialPost`
+- `ReportFlag`
 
-## Learn More
+Current seed data is intentionally local for fast iteration.
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project has been deployed on Vercel.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Production URL: `https://irl-run-club-rgm8qyfke-anchit-jain-s-projects.vercel.app`
+- Preferred alias: `https://irl-run-club.vercel.app`
 
-## Deploy on Vercel
+## Repo
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Private GitHub repo:
+- `https://github.com/anchitjaincfa/irl-run-club-competitions`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
